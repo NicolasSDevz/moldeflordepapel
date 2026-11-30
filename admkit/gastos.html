@@ -50,12 +50,14 @@
   .due-sub{color:var(--muted);}
 
   /* números básicos */
-  .basics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;}
-  @media(max-width:620px){.basics{grid-template-columns:1fr;}}
+  .basics{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:22px;}
+  .basic{grid-column:span 2;}
+  .basic.half{grid-column:span 3;}
+  @media(max-width:620px){.basics{grid-template-columns:1fr;}.basic,.basic.half{grid-column:auto;}}
   .basic{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;}
   .basic dt{color:var(--muted);font-size:.92rem;font-weight:600;}
   .basic dd{font-size:1.5rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;}
-  .basic .sub{display:block;color:var(--muted);font-size:.85rem;font-weight:400;}
+  .basic dd.sub,.basic .sub{display:block;color:var(--muted);font-size:.85rem;font-weight:400;}
   .updated{color:var(--muted);font-size:.88rem;margin:-8px 0 24px;}
 
   /* formulários */
@@ -88,6 +90,7 @@
   .empty{color:var(--muted);}
 
   /* campanhas */
+  .tscroll{overflow-x:auto;}
   table{width:100%;border-collapse:collapse;}
   caption{text-align:left;color:var(--muted);font-size:.92rem;margin-bottom:8px;}
   th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
@@ -122,7 +125,7 @@
 
   <main>
     <h1>Gastos do Meta e divisão</h1>
-    <p class="lead" id="lead">Quanto foi investido em anúncios e quanto falta o colega mandar.</p>
+    <p class="lead" id="lead">Quanto foi gasto em anúncios, com o imposto, e quanto falta o colega mandar.</p>
 
     <section class="card due" id="due" aria-labelledby="dueLabel">
       <h2 class="due-label" id="dueLabel">Falta o colega mandar</h2>
@@ -132,20 +135,22 @@
 
     <h2 class="sr-only">Números da divisão</h2>
     <dl class="basics">
-      <div class="basic"><dt>Total investido no Meta</dt><dd id="bSpend">–</dd></div>
-      <div class="basic"><dt id="bShareLabel">Parte do colega</dt><dd id="bShare">–</dd><span class="sub" id="bShareSub"></span></div>
-      <div class="basic"><dt id="bSentLabel">O colega já mandou</dt><dd id="bSent">–</dd></div>
+      <div class="basic"><dt>Gasto em anúncios</dt><dd id="bSpend">–</dd><dd class="sub">Sem imposto, igual ao Gerenciador.</dd></div>
+      <div class="basic"><dt>Imposto do Meta</dt><dd id="bTax">–</dd><dd class="sub">Estimado: 12,15% do valor cobrado no cartão.</dd></div>
+      <div class="basic"><dt>Total com imposto</dt><dd id="bTotal">–</dd><dd class="sub">Gasto mais imposto.</dd></div>
+      <div class="basic half"><dt id="bShareLabel">Parte do colega</dt><dd id="bShare">–</dd><span class="sub" id="bShareSub"></span></div>
+      <div class="basic half"><dt id="bSentLabel">O colega já mandou</dt><dd id="bSent">–</dd></div>
     </dl>
     <p class="updated" id="updated"></p>
 
     <section class="card" aria-labelledby="monthsTitle">
       <h2 id="monthsTitle">Gasto por mês</h2>
-      <p class="help">Só para consulta: quanto foi gasto em cada mês e a parte do colega. O valor que falta mandar é o do quadro lá em cima, que soma tudo.</p>
+      <p class="help">Só para consulta: quanto foi gasto em cada mês, o imposto e a parte do colega, já com o imposto. O valor que falta mandar é o do quadro lá em cima, que soma tudo.</p>
       <ul class="sr-only" id="monthsSr"></ul>
-      <table aria-hidden="true">
-        <thead><tr><th scope="col">Mês</th><th scope="col" class="num">Gasto no Meta</th><th scope="col" class="num" id="mPartnerHead">Parte do colega</th></tr></thead>
+      <div class="tscroll"><table aria-hidden="true">
+        <thead><tr><th scope="col">Mês</th><th scope="col" class="num">Gasto</th><th scope="col" class="num">Imposto</th><th scope="col" class="num">Total</th><th scope="col" class="num" id="mPartnerHead">Parte do colega</th></tr></thead>
         <tbody id="monthsBody"></tbody>
-      </table>
+      </table></div>
     </section>
 
     <section class="card" id="lancar" aria-labelledby="addTitle" tabindex="-1">
@@ -181,7 +186,7 @@
 
     <section class="card" aria-labelledby="campTitle">
       <h2 id="campTitle">Quanto cada campanha gastou</h2>
-      <p class="help">Números tirados do Gerenciador de Anúncios do Meta.</p>
+      <p class="help">Números tirados do Gerenciador de Anúncios do Meta, sem o imposto.</p>
       <div class="period">
         <label for="period">Período</label>
         <select id="period">
@@ -199,7 +204,7 @@
       </div>
       <p class="sr-only" id="campLive" aria-live="polite"></p>
       <table>
-        <caption id="campCaption">Gasto por campanha desde o início</caption>
+        <caption id="campCaption">Gasto por campanha, sem imposto, desde o início</caption>
         <thead><tr><th scope="col">Campanha</th><th scope="col" class="num">Gasto</th><th scope="col" class="num">Parte do total</th></tr></thead>
         <tbody id="campBody"></tbody>
         <tfoot id="campFoot"></tfoot>
@@ -236,6 +241,10 @@
   const ADMIN_KEY = "b3e7a01772d2";
   // myShare = parte do Nicolas (quem paga o cartão do Meta). O colega fica
   // com o resto e vai mandando a parte dele; é isso que o painel acompanha.
+  // Imposto do Meta (PIS/COFINS 9,25% + ISS 2,9%) é 12,15% do valor cobrado,
+  // e o gasto do Gerenciador vem sem ele. Cobrado = gasto / (1 - 0,1215).
+  const TAX = 0.1215;
+  const taxOn = v => Math.round((v / (1 - TAX) - v) * 100) / 100;
   const DEFAULT_SETTINGS = { myName: "Nicolas", partnerName: "Jamilson", myShare: 50 };
   let db, fs;
   let meta = null;
@@ -332,12 +341,16 @@
     renderMonths();
     const spend = meta.campanhas.reduce((s, c) => s + spendIn(c, null, null), 0);
     const pct = partnerPct();
-    const share = spend * pct / 100;
+    const tax = taxOn(spend);
+    const total = spend + tax;
+    const share = total * pct / 100;
     // Lançamentos antigos "eu mandei pro colega" descontam do que ele já mandou.
     const sent = entries.reduce((s, e) => s + (e.from === "eu" ? -e.amount : e.amount), 0);
     const due = share - sent;
 
     $("bSpend").textContent = brl(spend);
+    $("bTax").textContent = brl(tax);
+    $("bTotal").textContent = brl(total);
     $("bShareLabel").textContent = "Parte de " + partner() + " (" + pct + "%)";
     $("bShare").textContent = brl(share);
     $("bShareSub").textContent = "Divisão: " + pct + "% pra " + partner() + " e " + (100 - pct) + "% pra " + settings.myName + ".";
@@ -359,7 +372,7 @@
     } else if (due > 0) {
       box.classList.add("owes");
       $("dueValue").textContent = brl(due);
-      $("dueSub").textContent = "A parte de " + partner() + " é " + brl(share) + " e ele já mandou " + brl(Math.max(0, sent)) + ".";
+      $("dueSub").textContent = "A parte de " + partner() + " é " + brl(share) + ", com o imposto, e ele já mandou " + brl(Math.max(0, sent)) + ".";
     } else {
       box.classList.add("ok");
       $("dueValue").textContent = "Nada";
@@ -379,8 +392,8 @@
     const pct = partnerPct();
     const agora = new Date().toISOString().slice(0, 7);
     $("mPartnerHead").textContent = "Parte de " + partner() + " (" + pct + "%)";
-    $("monthsSr").innerHTML = meses.map(ym => "<li>" + cap(monthName(ym)) + (ym === agora ? ", mês atual" : "") + ": gastou " + brl(tot[ym]) + " no Meta. A parte de " + escapeHtml(partner()) + " é " + brl(tot[ym] * pct / 100) + ".</li>").join("");
-    $("monthsBody").innerHTML = meses.map(ym => '<tr><th scope="row">' + cap(monthName(ym)) + (ym === agora ? " (mês atual)" : "") + '</th><td class="num">' + brl(tot[ym]) + '</td><td class="num">' + brl(tot[ym] * pct / 100) + "</td></tr>").join("");
+    $("monthsSr").innerHTML = meses.map(ym => "<li>" + cap(monthName(ym)) + (ym === agora ? ", mês atual" : "") + ": gastou " + brl(tot[ym]) + " em anúncios, mais " + brl(taxOn(tot[ym])) + " de imposto. Total de " + brl(tot[ym] + taxOn(tot[ym])) + ". A parte de " + escapeHtml(partner()) + " é " + brl((tot[ym] + taxOn(tot[ym])) * pct / 100) + ".</li>").join("");
+    $("monthsBody").innerHTML = meses.map(ym => '<tr><th scope="row">' + cap(monthName(ym)) + (ym === agora ? " (mês atual)" : "") + '</th><td class="num">' + brl(tot[ym]) + '</td><td class="num">' + brl(taxOn(tot[ym])) + '</td><td class="num">' + brl(tot[ym] + taxOn(tot[ym])) + '</td><td class="num">' + brl((tot[ym] + taxOn(tot[ym])) * pct / 100) + "</td></tr>").join("");
   }
 
   // ---------- lançamentos ----------
@@ -505,7 +518,7 @@
     const [from, to, label] = periodRange();
     const rows = meta.campanhas.map(c => ({ nome: campaignName(c), total: spendIn(c, from, to) })).filter(r => r.total > 0).sort((a, b) => b.total - a.total);
     const sum = rows.reduce((s, r) => s + r.total, 0);
-    $("campCaption").textContent = "Gasto por campanha " + label;
+    $("campCaption").textContent = "Gasto por campanha, sem imposto, " + label;
     $("campBody").innerHTML = rows.length
       ? rows.map(r => "<tr><td>" + escapeHtml(r.nome) + '</td><td class="num">' + brl(r.total) + '</td><td class="num">' + (sum ? Math.round((r.total / sum) * 100) : 0) + "%</td></tr>").join("")
       : '<tr><td colspan="3" class="empty">Nenhum gasto nesse período.</td></tr>';
@@ -513,15 +526,15 @@
       ? '<tr><th scope="row">Total</th><td class="num">' + brl(sum) + '</td><td class="num">100%</td></tr>'
       : "";
     $("campLive").textContent = rows.length
-      ? "Total gasto " + label + ": " + brl(sum) + ", em " + rows.length + (rows.length === 1 ? " campanha." : " campanhas.")
+      ? "Total gasto, sem imposto, " + label + ": " + brl(sum) + ", em " + rows.length + (rows.length === 1 ? " campanha." : " campanhas.")
       : "Nenhum gasto " + label + ".";
   }
 
   // ---------- nome e divisão ----------
   function applyNames() {
-    $("lead").textContent = "Quanto foi investido em anúncios e quanto falta " + partner() + " mandar.";
+    $("lead").textContent = "Quanto foi gasto em anúncios, com o imposto, e quanto falta " + partner() + " mandar.";
     $("addTitle").textContent = "Lançar um valor que " + partner() + " mandou";
-    $("settingsNow").textContent = "Hoje está assim: " + partner() + " paga " + partnerPct() + "% do que for gasto no Meta.";
+    $("settingsNow").textContent = "Hoje está assim: " + partner() + " paga " + partnerPct() + "% do que for gasto no Meta, com o imposto.";
   }
 
   function fillSettingsForm() {
