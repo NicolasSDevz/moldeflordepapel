@@ -531,6 +531,46 @@
     .cta-btn{font-size:.96rem;padding:16px 10px;}
     .step{grid-template-columns:84px 1fr;}
   }
+
+  /* ---------- topo novo (01/12): mesma cara e promessa dos anúncios ---------- */
+  .hero-v3{--accent:#c42f68;background:linear-gradient(180deg,#fde3ea 0%,#fdeef0 60%,var(--cream) 100%);}
+  .hero-v3 h1{color:#8c2f4b;}
+  .hero-v3 p.sub{color:#5f4650;margin-bottom:10px;}
+  .hero-v3 .hero-proof{font-weight:700;font-size:.92rem;color:#8c2f4b;margin-bottom:14px;}
+  .hero-v3 .hero-photo img{aspect-ratio:auto;}
+  .hero-v3 .hero-digital{margin:12px auto 0;max-width:460px;}
+  @media(max-width:640px){
+    .hero-v3 p.sub{margin-bottom:8px;}
+    .hero-v3 .hero-proof{margin-bottom:10px;}
+    .hero-v3 .price-box{padding:6px 14px;margin-bottom:12px;}
+    .hero-v3 .hero-photo{margin-bottom:12px;}
+    .hero-v3 .hero-photo img{aspect-ratio:16/10;object-fit:cover;}
+  }
+
+  /* ---------- 01/12: rosa dos anúncios na página toda + ajustes de celular ---------- */
+  :root{--accent:#c42f68;--accent-light:#e88aa9;--cream:#fff7f8;--cream-2:#fdeef1;}
+  .section-title{color:#8c2f4b;}
+  header{background:#fde3ea;}
+  header .brand{color:#8c2f4b;}
+  .hero-v3{background:linear-gradient(180deg,#fde3ea 0%,#fdeef1 60%,var(--cream) 100%);}
+  .faq{max-width:620px;margin:16px auto 0;display:grid;gap:10px;}
+  .faq details{background:var(--white);border:1px solid #f3d9e0;border-radius:14px;padding:0 16px;}
+  .faq summary{cursor:pointer;font-weight:700;padding:15px 0;min-height:48px;}
+  .faq p{padding:0 0 15px;color:var(--muted);font-size:.95rem;}
+  @media(max-width:640px){
+    html,body{overflow-x:clip;}
+    section{padding:30px 0;}
+    .hero{padding-top:6px;}
+    .section-sub,.step p,.card p,.card .card-list li,.guarantee p{font-size:.95rem;}
+    .hero-v3 .hero-email-sub{font-size:.88rem;}
+    .carousel-item{width:160px;}
+    .sticky-bar .cta-btn{min-height:50px;flex:1;}
+  }
+  @media(max-width:360px){
+    .hero-v3 h1{font-size:1.5rem;}
+    .hero-v3 p.sub{font-size:.92rem;}
+    .hero-v3 .price-box .new{font-size:1.9rem;}
+  }
 </style>
 </head>
 <body>
@@ -549,18 +589,14 @@
 </header>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero hero-v3">
   <div class="container">
-    <h1>300 Moldes de Flores de Papel para Imprimir</h1>
-    <p class="sub">Aprenda a montar flores de papel e transforme essa habilidade em uma renda extra de até R$ 5 mil por mês, mesmo que você seja iniciante em artesanato e ainda não saiba vender.</p>
+    <h1>300 moldes para montar flores de papel</h1>
+    <p class="sub">536 páginas com ilustrações e passo a passo, mesmo para quem está começando.</p>
+    <p class="hero-proof">⭐ 3.147 avaliações</p>
 
     <div class="hero-photo">
-      <img src="assets/img/oficina-flores.jpg" alt="Molde de flores de papel para imprimir">
-    </div>
-    <div class="hero-info">
-      <p class="hero-pages-badge">📄 536 páginas com ilustrações e passo a passo</p>
-      <h2 class="hero-email-title">📩 Receba tudo em seu email</h2>
-      <p class="hero-email-sub">Receba seu acesso aos materiais por e-mail após a confirmação do pagamento.</p>
+      <img src="assets/img/topo-tablet.jpg" width="920" height="650" fetchpriority="high" alt="Páginas do material com os moldes para imprimir e o passo a passo de uma rosa de papel">
     </div>
 
     <div class="price-box price-box--attention">
@@ -570,7 +606,8 @@
     </div>
     <br>
     <a href="https://pay.kiwify.com.br/TyhyB5H" class="cta-btn">Quero os 300 moldes de flores →</a>
-    <div class="trust"><span>🔒 Compra segura</span><span>⚡ Acesso imediato</span><span>✅ Garantia de 7 dias</span></div>
+    <div class="trust"><span>🔒 Pix ou cartão</span><span>⚡ Acesso imediato</span><span>✅ Garantia de 7 dias</span></div>
+    <p class="hero-email-sub hero-digital">📩 100% digital: você recebe por e-mail após a confirmação do pagamento e imprime em casa.</p>
   </div>
 </section>
 
@@ -581,91 +618,91 @@
     <div class="carousel-wrap">
       <div class="carousel" id="flowerCarousel">
         <div class="carousel-item">
-          <img src="assets/img/rosa.jpg" alt="Molde de rosa de papel">
+          <img loading="lazy" decoding="async" src="assets/img/rosa.jpg" alt="Molde de rosa de papel">
           <p class="cap">🌹 Rosas</p>
         </div>
         <div class="carousel-item">
-          <img src="assets/img/peonia.jpg" alt="Molde de peônia de papel">
+          <img loading="lazy" decoding="async" src="assets/img/peonia.jpg" alt="Molde de peônia de papel">
           <p class="cap">🌸 Peônias</p>
         </div>
         <div class="carousel-item">
-          <img src="assets/img/dalias.jpg" alt="Molde de dália de papel">
+          <img loading="lazy" decoding="async" src="assets/img/dalias.jpg" alt="Molde de dália de papel">
           <p class="cap">🌼 Dálias</p>
         </div>
         <div class="carousel-item">
-          <img src="assets/img/tulipas.jpg" alt="Molde de tulipa de papel">
+          <img loading="lazy" decoding="async" src="assets/img/tulipas.jpg" alt="Molde de tulipa de papel">
           <p class="cap">🌷 Tulipas</p>
         </div>
         <div class="carousel-item">
-          <img src="assets/img/margarita.jpg" alt="Molde de margarida de papel">
+          <img loading="lazy" decoding="async" src="assets/img/margarita.jpg" alt="Molde de margarida de papel">
           <p class="cap">🌼 Margaridas</p>
         </div>
         <div class="carousel-item">
-          <img src="assets/img/girassol.jpg" alt="Molde de girassol de papel">
+          <img loading="lazy" decoding="async" src="assets/img/girassol.jpg" alt="Molde de girassol de papel">
           <p class="cap">🌻 Girassóis</p>
         </div>
         <div class="carousel-item">
-          <img src="assets/img/hibiscos.jpg" alt="Molde de hibisco de papel">
+          <img loading="lazy" decoding="async" src="assets/img/hibiscos.jpg" alt="Molde de hibisco de papel">
           <p class="cap">🌺 Hibiscos</p>
         </div>
         <div class="carousel-item">
-          <img src="assets/img/Camélias.jpg" alt="Molde de camélia de papel">
+          <img loading="lazy" decoding="async" src="assets/img/Camélias.jpg" alt="Molde de camélia de papel">
           <p class="cap">🌸 Camélias</p>
         </div>
         <div class="carousel-item">
-          <img src="assets/img/Copo-de-Leite.jpg" alt="Molde de copo-de-leite de papel">
+          <img loading="lazy" decoding="async" src="assets/img/Copo-de-Leite.jpg" alt="Molde de copo-de-leite de papel">
           <p class="cap">🤍 Copo-de-Leite</p>
         </div>
         <div class="carousel-item">
-          <img src="assets/img/Cravos.jpg" alt="Molde de cravo de papel">
+          <img loading="lazy" decoding="async" src="assets/img/Cravos.jpg" alt="Molde de cravo de papel">
           <p class="cap">🌷 Cravos</p>
         </div>
         <div class="carousel-item">
-          <img src="assets/img/Folhagens.jpg" alt="Molde de folhagem de papel">
+          <img loading="lazy" decoding="async" src="assets/img/Folhagens.jpg" alt="Molde de folhagem de papel">
           <p class="cap">🌿 Folhagens</p>
         </div>
         <div class="carousel-item" aria-hidden="true">
-          <img src="assets/img/rosa.jpg" alt="">
+          <img loading="lazy" decoding="async" src="assets/img/rosa.jpg" alt="">
           <p class="cap">🌹 Rosas</p>
         </div>
         <div class="carousel-item" aria-hidden="true">
-          <img src="assets/img/peonia.jpg" alt="">
+          <img loading="lazy" decoding="async" src="assets/img/peonia.jpg" alt="">
           <p class="cap">🌸 Peônias</p>
         </div>
         <div class="carousel-item" aria-hidden="true">
-          <img src="assets/img/dalias.jpg" alt="">
+          <img loading="lazy" decoding="async" src="assets/img/dalias.jpg" alt="">
           <p class="cap">🌼 Dálias</p>
         </div>
         <div class="carousel-item" aria-hidden="true">
-          <img src="assets/img/tulipas.jpg" alt="">
+          <img loading="lazy" decoding="async" src="assets/img/tulipas.jpg" alt="">
           <p class="cap">🌷 Tulipas</p>
         </div>
         <div class="carousel-item" aria-hidden="true">
-          <img src="assets/img/margarita.jpg" alt="">
+          <img loading="lazy" decoding="async" src="assets/img/margarita.jpg" alt="">
           <p class="cap">🌼 Margaridas</p>
         </div>
         <div class="carousel-item" aria-hidden="true">
-          <img src="assets/img/girassol.jpg" alt="">
+          <img loading="lazy" decoding="async" src="assets/img/girassol.jpg" alt="">
           <p class="cap">🌻 Girassóis</p>
         </div>
         <div class="carousel-item" aria-hidden="true">
-          <img src="assets/img/hibiscos.jpg" alt="">
+          <img loading="lazy" decoding="async" src="assets/img/hibiscos.jpg" alt="">
           <p class="cap">🌺 Hibiscos</p>
         </div>
         <div class="carousel-item" aria-hidden="true">
-          <img src="assets/img/Camélias.jpg" alt="">
+          <img loading="lazy" decoding="async" src="assets/img/Camélias.jpg" alt="">
           <p class="cap">🌸 Camélias</p>
         </div>
         <div class="carousel-item" aria-hidden="true">
-          <img src="assets/img/Copo-de-Leite.jpg" alt="">
+          <img loading="lazy" decoding="async" src="assets/img/Copo-de-Leite.jpg" alt="">
           <p class="cap">🤍 Copo-de-Leite</p>
         </div>
         <div class="carousel-item" aria-hidden="true">
-          <img src="assets/img/Cravos.jpg" alt="">
+          <img loading="lazy" decoding="async" src="assets/img/Cravos.jpg" alt="">
           <p class="cap">🌷 Cravos</p>
         </div>
         <div class="carousel-item" aria-hidden="true">
-          <img src="assets/img/Folhagens.jpg" alt="">
+          <img loading="lazy" decoding="async" src="assets/img/Folhagens.jpg" alt="">
           <p class="cap">🌿 Folhagens</p>
         </div>
       </div>
@@ -703,7 +740,7 @@
     <div class="steps">
       <div class="step">
         <div class="step-photo">
-          <img src="assets/img/impressora.jpg" alt="Imprimindo o molde de flor de papel em folha A4">
+          <img loading="lazy" decoding="async" src="assets/img/impressora.jpg" alt="Imprimindo o molde de flor de papel em folha A4">
         </div>
         <span class="num">1</span>
         <h3>Imprima</h3>
@@ -711,7 +748,7 @@
       </div>
       <div class="step">
         <div class="step-photo">
-          <img src="assets/img/recorte.jpg" alt="Recortando as pétalas do molde de flor de papel">
+          <img loading="lazy" decoding="async" src="assets/img/recorte.jpg" alt="Recortando as pétalas do molde de flor de papel">
         </div>
         <span class="num">2</span>
         <h3>Recorte</h3>
@@ -719,7 +756,7 @@
       </div>
       <div class="step">
         <div class="step-photo">
-          <img src="assets/img/monte.jpg" alt="Flor de papel montada e pronta">
+          <img loading="lazy" decoding="async" src="assets/img/monte.jpg" alt="Flor de papel montada e pronta">
         </div>
         <span class="num">3</span>
         <h3>Monte</h3>
@@ -731,6 +768,88 @@
     </p>
     <div style="text-align:center;margin-top:26px;">
       <a href="https://pay.kiwify.com.br/TyhyB5H" class="cta-btn">Quero começar agora →</a>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ RECEBE -->
+<section class="benefits">
+  <div class="container">
+    <p class="section-title">O que você recebe hoje</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Arquivo principal</span>
+        <h3>300 Moldes de Flores de Papel</h3>
+        <p>Uma coleção com 300 moldes para você imprimir e utilizar na produção das suas flores.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Praticidade</span>
+        <h3>Moldes prontos</h3>
+        <p>Em vez de perder horas tentando desenhar cada pétala do zero, você parte de modelos preparados para impressão.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Diversidade</span>
+        <h3>Variedade de flores</h3>
+        <p>Tenha diferentes formatos e tamanhos de flores para criar composições mais bonitas, variadas e profissionais.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Guia completo</span>
+        <h3>Passo a passo com ilustração</h3>
+        <p>Receba o passo a passo para montar suas flores em tempo recorde, mesmo que você seja iniciante!</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:30px;">
+      <a href="https://pay.kiwify.com.br/TyhyB5H" class="cta-btn">Quero os 300 moldes →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section id="bonus" class="benefits">
+  <div class="container">
+    <p class="section-title">Receba 4 bônus grátis:</p>
+    <div class="cards">
+      <div class="card">
+        <div class="bonus-photo"><img loading="lazy" decoding="async" src="assets/img/decoracao.jpg" alt="Decorações com flores de papel para chás, aniversários e casamentos"></div>
+        <span class="tag">Bônus 1</span>
+        <h3>15 Decorações com Flores de Papel</h3>
+        <p>O passo a passo para criar 15 decorações diferentes com as flores de papel. Para chás, aniversários, casamento e eventos especiais! Como:</p>
+        <ul class="card-list">
+          <li>Painel e paredes de flores</li>
+          <li>Arco desconstruído</li>
+          <li>Decoração de mesa e bolos</li>
+          <li>Backdrop para fotos</li>
+          <li>Arranjo para vasos e muito mais</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="bonus-photo"><img loading="lazy" decoding="async" src="assets/img/tabelapreco.jpg" alt="Tabela de preços das flores de papel"></div>
+        <span class="tag">Bônus 2</span>
+        <h3>Tabela de Preços das Flores</h3>
+        <p>Saiba quanto cobrar pelas suas flores. Você recebe uma tabela prática de preços para consultar na hora de montar seus orçamentos. Tenha uma referência para:</p>
+        <ul class="card-list">
+          <li>Flores individuais</li>
+          <li>Kits com várias flores</li>
+          <li>Composições para painéis</li>
+          <li>Decorações completas</li>
+          <li>Encomendas personalizadas</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="bonus-photo"><img loading="lazy" decoding="async" src="assets/img/Catalogodeflores.jpg" alt="Catálogo de flores de papel para apresentar aos clientes"></div>
+        <span class="tag">Bônus 3</span>
+        <h3>Guia de Cores para Clientes</h3>
+        <p>Um catálogo visual com os modelos de flores para você apresentar aos clientes e mostrar as opções disponíveis antes de fechar a encomenda. Mostre as opções, impressione, deixe o cliente escolher e agilize a venda.</p>
+      </div>
+      <div class="card">
+        <div class="bonus-photo"><img loading="lazy" decoding="async" src="assets/img/maneirasdeconseguir.jpg" alt="Mulher conseguindo seus primeiros clientes para venda de flores de papel"></div>
+        <span class="tag">Bônus 4</span>
+        <h3>20 Maneiras de Conseguir os Primeiros Clientes em 30 Dias</h3>
+        <p>Não sabe como atrair seus primeiros clientes? Receba 20 estratégias para atrair clientes e fechar suas primeiras vendas. Mesmo que você não se sinta uma boa vendedora!</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:30px;">
+      <a href="https://pay.kiwify.com.br/TyhyB5H" class="cta-btn">Quero os 300 moldes + os 4 bônus →</a>
     </div>
   </div>
 </section>
@@ -774,98 +893,6 @@
   </div>
 </section>
 
-<!-- O QUE VOCÊ RECEBE -->
-<section class="benefits">
-  <div class="container">
-    <p class="section-title">O que você recebe hoje</p>
-    <div class="cards">
-      <div class="card">
-        <span class="tag">Arquivo principal</span>
-        <h3>300 Moldes de Flores de Papel</h3>
-        <p>Uma coleção com 300 moldes para você imprimir e utilizar na produção das suas flores.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Praticidade</span>
-        <h3>Moldes prontos</h3>
-        <p>Em vez de perder horas tentando desenhar cada pétala do zero, você parte de modelos preparados para impressão.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Diversidade</span>
-        <h3>Variedade de flores</h3>
-        <p>Tenha diferentes formatos e tamanhos de flores para criar composições mais bonitas, variadas e profissionais.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Guia completo</span>
-        <h3>Passo a passo com ilustração</h3>
-        <p>Receba o passo a passo para montar suas flores em tempo recorde, mesmo que você seja iniciante!</p>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:30px;">
-      <a href="https://pay.kiwify.com.br/TyhyB5H" class="cta-btn">Quero os 300 moldes →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ACESSO IMEDIATO -->
-<section style="padding-top:0;padding-bottom:0;">
-  <div class="container" style="max-width:560px;text-align:center;padding:36px 20px;">
-    <p style="color:var(--muted);font-size:.95rem;">
-      <strong style="color:var(--text);">Acesso imediato.</strong>
-      Acesse os 300 moldes imediatamente após a confirmação do seu pagamento. Depois, é só imprimir e começar a produzir suas flores.
-    </p>
-  </div>
-</section>
-
-<!-- BÔNUS -->
-<section id="bonus" class="benefits">
-  <div class="container">
-    <p class="section-title">Receba 4 bônus grátis:</p>
-    <div class="cards">
-      <div class="card">
-        <div class="bonus-photo"><img src="assets/img/decoracao.jpg" alt="Decorações com flores de papel para chás, aniversários e casamentos"></div>
-        <span class="tag">Bônus 1</span>
-        <h3>15 Decorações com Flores de Papel</h3>
-        <p>O passo a passo para criar 15 decorações diferentes com as flores de papel. Para chás, aniversários, casamento e eventos especiais! Como:</p>
-        <ul class="card-list">
-          <li>Painel e paredes de flores</li>
-          <li>Arco desconstruído</li>
-          <li>Decoração de mesa e bolos</li>
-          <li>Backdrop para fotos</li>
-          <li>Arranjo para vasos e muito mais</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="bonus-photo"><img src="assets/img/tabelapreco.jpg" alt="Tabela de preços das flores de papel"></div>
-        <span class="tag">Bônus 2</span>
-        <h3>Tabela de Preços das Flores</h3>
-        <p>Saiba quanto cobrar pelas suas flores. Você recebe uma tabela prática de preços para consultar na hora de montar seus orçamentos. Tenha uma referência para:</p>
-        <ul class="card-list">
-          <li>Flores individuais</li>
-          <li>Kits com várias flores</li>
-          <li>Composições para painéis</li>
-          <li>Decorações completas</li>
-          <li>Encomendas personalizadas</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="bonus-photo"><img src="assets/img/Catalogodeflores.jpg" alt="Catálogo de flores de papel para apresentar aos clientes"></div>
-        <span class="tag">Bônus 3</span>
-        <h3>Guia de Cores para Clientes</h3>
-        <p>Um catálogo visual com os modelos de flores para você apresentar aos clientes e mostrar as opções disponíveis antes de fechar a encomenda. Mostre as opções, impressione, deixe o cliente escolher e agilize a venda.</p>
-      </div>
-      <div class="card">
-        <div class="bonus-photo"><img src="assets/img/maneirasdeconseguir.jpg" alt="Mulher conseguindo seus primeiros clientes para venda de flores de papel"></div>
-        <span class="tag">Bônus 4</span>
-        <h3>20 Maneiras de Conseguir os Primeiros Clientes em 30 Dias</h3>
-        <p>Não sabe como atrair seus primeiros clientes? Receba 20 estratégias para atrair clientes e fechar suas primeiras vendas. Mesmo que você não se sinta uma boa vendedora!</p>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:30px;">
-      <a href="https://pay.kiwify.com.br/TyhyB5H" class="cta-btn">Quero os 300 moldes + os 4 bônus →</a>
-    </div>
-  </div>
-</section>
-
 <!-- QUANTO VAI CUSTAR -->
 <section id="oferta">
   <div class="container">
@@ -884,7 +911,7 @@
         <a href="https://pay.kiwify.com.br/TyhyB5H" class="cta-btn">Sim! Quero os 300 moldes + 4 bônus →</a>
       </div>
       <p class="cta-sub">Acesso imediato após a confirmação do pagamento.</p>
-      <div class="trust"><span>🔒 Compra segura</span><span>✅ Garantia de 7 dias</span></div>
+      <div class="trust"><span>🔒 Pix ou cartão</span><span>✅ Garantia de 7 dias</span></div>
     </div>
   </div>
 </section>
@@ -899,6 +926,19 @@
     </div>
     <div style="text-align:center;margin-top:26px;">
       <a href="https://pay.kiwify.com.br/TyhyB5H" class="cta-btn">Quero aproveitar por R$ 19 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section class="benefits">
+  <div class="container">
+    <p class="section-title">Dúvidas rápidas</p>
+    <div class="faq">
+      <details><summary>Chega na minha casa?</summary><p>Não. É 100% digital: você recebe o acesso no seu e-mail após a confirmação do pagamento e imprime em casa.</p></details>
+      <details><summary>Preciso de impressora especial?</summary><p>Não. Você imprime em folha A4 comum.</p></details>
+      <details><summary>Nunca fiz flor de papel. Consigo?</summary><p>O material foi feito para iniciantes: são 536 páginas com ilustrações e passo a passo.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias após a compra para pedir seu dinheiro de volta.</p></details>
     </div>
   </div>
 </section>
