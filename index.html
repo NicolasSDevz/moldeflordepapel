@@ -71,6 +71,14 @@
     }).catch(function(){});
   } catch (e) {}
 
+  // Usado pelo popup de saída para registrar quando aparece e quando é fechado.
+  window.__registrarEvento = function (type) {
+    if (!db) return;
+    addDoc(collection(db, "events"), {
+      ts: serverTimestamp(), type: type, page: location.pathname, sessionId: sessionId
+    }).catch(function () {});
+  };
+
   // Clique nos botões "Comprar": conta como finalização de compra iniciada
   // (o pagamento em si acontece na Kiwify, fora do nosso site).
   document.addEventListener("click", function (ev) {
@@ -571,6 +579,31 @@
     .hero-v3 p.sub{font-size:.92rem;}
     .hero-v3 .price-box .new{font-size:1.9rem;}
   }
+  /* ---------- popup de saída ---------- */
+  .exit-pop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+    padding:16px;background:rgba(58,47,42,.55);}
+  .exit-pop.show{display:flex;animation:exit-fade .2s ease;}
+  @keyframes exit-fade{from{opacity:0}to{opacity:1}}
+  .exit-box{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow-y:auto;
+    background:var(--white);border-radius:22px;padding:28px 22px 22px;text-align:center;
+    box-shadow:0 24px 60px rgba(0,0,0,.3);}
+  .exit-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;
+    border:none;background:var(--cream);color:var(--text);font-size:1.4rem;line-height:1;cursor:pointer;}
+  .exit-tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--pink);margin-bottom:8px;}
+  .exit-box h2{font-size:1.5rem;line-height:1.2;color:var(--text);margin-bottom:12px;padding:0 18px;}
+  .exit-img{border-radius:14px;overflow:hidden;margin:0 auto 12px;max-width:250px;}
+  .exit-img img{width:100%;height:auto;}
+  .exit-text{font-size:.98rem;color:var(--muted);margin-bottom:10px;}
+  .exit-bonus{list-style:none;text-align:left;font-size:.9rem;margin:0 auto 14px;max-width:320px;}
+  .exit-bonus li{padding:3px 0;}
+  .exit-old{color:var(--muted);font-size:.95rem;}
+  .exit-price{font-size:2.6rem;font-weight:800;color:var(--accent);line-height:1.1;}
+  .exit-note{font-size:.8rem;color:var(--muted);margin-bottom:16px;}
+  .exit-box .cta-btn{display:block;width:100%;padding:17px 12px;font-size:1.02rem;}
+  .exit-no{display:block;width:100%;margin-top:10px;padding:14px;border-radius:50px;
+    border:1.5px solid var(--cream-2);background:var(--white);color:var(--text);font-weight:600;font-size:.95rem;cursor:pointer;}
+  @media(max-width:400px){.exit-box h2{font-size:1.35rem;}.exit-price{font-size:2.2rem;}}
 </style>
 </head>
 <body>
@@ -969,6 +1002,76 @@
       sticky.classList.remove('show');
     }
   });
+</script>
+
+<!-- POPUP DE SAÍDA: aparece 1 vez por visita, quando a pessoa ameaça sair -->
+<div class="exit-pop" id="exitPop" role="dialog" aria-modal="true" aria-labelledby="exitTitle" aria-hidden="true">
+  <div class="exit-box">
+    <button type="button" class="exit-close" id="exitClose" aria-label="Fechar">×</button>
+    <span class="exit-tag">🎁 Antes de você ir</span>
+    <h2 id="exitTitle">Seus 300 moldes ainda estão esperando por você!</h2>
+    <div class="exit-img"><img src="assets/img/topo-tablet.jpg" width="920" height="650" loading="lazy" alt="Páginas do material com os moldes para imprimir e o passo a passo de uma rosa de papel"></div>
+    <p class="exit-text">Leve os <strong>300 moldes de flores</strong> com passo a passo e ainda ganhe os <strong>4 bônus</strong>:</p>
+    <ul class="exit-bonus">
+      <li>🌸 15 Decorações com Flores de Papel</li>
+      <li>🌸 Tabela de Preços das Flores</li>
+      <li>🌸 Guia de Cores para Clientes</li>
+      <li>🌸 20 Maneiras de Conseguir os Primeiros Clientes</li>
+    </ul>
+    <p class="exit-old">De <s>R$ 97</s> por apenas</p>
+    <p class="exit-price">R$ 19</p>
+    <p class="exit-note">Pagamento único · Acesso imediato · Garantia de 7 dias</p>
+    <a href="https://pay.kiwify.com.br/TyhyB5H" class="cta-btn">Quero os 300 moldes por R$ 19 →</a>
+    <button type="button" class="exit-no" id="exitNo">Não, obrigada</button>
+  </div>
+</div>
+
+<script>
+// Popup de saída. Computador: mouse saindo pelo topo da janela.
+// Celular: rolar rápido para cima depois de já ter visto boa parte da página.
+(function(){
+  var pop=document.getElementById('exitPop'); if(!pop) return;
+  var KEY='_exitPop';
+  function jaViu(){try{return sessionStorage.getItem(KEY)==='1';}catch(e){return false;}}
+  function marcar(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
+  var abriuEm=Date.now(), ultimoFoco=null;
+  function registrar(t){if(window.__registrarEvento) window.__registrarEvento(t);}
+  function abrir(){
+    if(jaViu() || Date.now()-abriuEm<8000) return; // não incomoda quem acabou de chegar
+    marcar(); ultimoFoco=document.activeElement;
+    pop.classList.add('show'); pop.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    var b=pop.querySelector('.cta-btn'); if(b) b.focus();
+    registrar('exit_popup_show');
+  }
+  function fechar(){
+    pop.classList.remove('show'); pop.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    if(ultimoFoco&&ultimoFoco.focus) ultimoFoco.focus();
+    registrar('exit_popup_close');
+  }
+  document.getElementById('exitClose').addEventListener('click',fechar);
+  document.getElementById('exitNo').addEventListener('click',fechar);
+  pop.addEventListener('click',function(e){if(e.target===pop) fechar();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.classList.contains('show')) fechar();});
+  // quem já clicou em comprar não vê o popup
+  document.addEventListener('click',function(e){var a=e.target.closest('.cta-btn'); if(a && !pop.contains(a)) marcar();},true);
+
+  // computador
+  document.addEventListener('mouseout',function(e){ if(!e.relatedTarget && e.clientY<=0) abrir(); });
+
+  // celular
+  if(matchMedia('(pointer:coarse)').matches){
+    var maxPct=0, lastY=scrollY, lastT=Date.now();
+    addEventListener('scroll',function(){
+      var y=scrollY, t=Date.now(), h=document.documentElement.scrollHeight-innerHeight;
+      if(h>0) maxPct=Math.max(maxPct,y/h);
+      var vel=(lastY-y)/Math.max(1,t-lastT); // px/ms para cima
+      if(maxPct>0.4 && vel>2.5 && y>innerHeight) abrir();
+      lastY=y; lastT=t;
+    },{passive:true});
+  }
+})();
 </script>
 
 <script>
